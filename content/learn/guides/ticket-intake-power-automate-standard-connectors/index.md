@@ -6,7 +6,7 @@ description: "How I replaced five minutes of manual setup per ticket with a Powe
 tags: ["Power Automate", "Microsoft Teams", "Automation", "Service Desk"]
 categories: ["Guides", "Automation"]
 author: "Federico Sella"
-draft: true
+draft: false
 ---
 
 ## Context
@@ -26,7 +26,7 @@ Before automation, opening a ticket meant about five minutes of glue work:
 
 Three things went wrong regularly: duplicate chats when a ticket was reopened, inconsistent names and statuses in the register, and tickets that never made it into the register at all.
 
-The obvious fix (call Microsoft Graph directly or build a custom connector) needs a Power Automate Premium licence. I didn't have one. Users on Microsoft 365 plans only get standard connectors ([Microsoft licensing FAQ](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs)), and the generic HTTP action is not in that tier [UNVERIFIED: confirm on the HTTP connector reference page before publishing].
+The obvious fix, calling Microsoft Graph directly or building a custom connector, wasn't available to me. I had no Power Automate Premium licence, and users on Microsoft 365 plans only get standard connectors ([Microsoft licensing FAQ](https://learn.microsoft.com/power-platform/admin/power-automate-licensing/faqs)). So the whole flow had to live inside what the standard tier offers.
 
 ## Approach
 
@@ -71,7 +71,7 @@ Result: one form instead of five minutes of copy-paste, consistent names and sta
 ## Lessons
 
 1. **Map the glue before buying a licence.** Most of the manual time sat between tools, not inside them. Standard connectors reached all of it.
-2. **Constraints shrink the design.** No HTTP action meant no app registration, no token handling, no secrets to rotate.
+2. **Constraints shrink the design.** Standard connectors only meant no app registration, no token handling, no secrets to rotate.
 3. **Pick a source of truth and check it first.** Idempotency in a low-code flow is just "look before you create".
 4. **Plan for ownership early.** A flow that runs under one person's account is a single point of failure. Shared ownership is the next step.
 
